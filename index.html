@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity in Every Steep - A Premium Tea Experience</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Playfair Display (Serif for headings) and Inter (Sans for body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Define the core theme fonts and custom CSS effects */
+        :root {
+            --tea-cream: #EDE7C7;
+            --tea-red: #8B0101;
+            --tea-garnet: #5B0302;
+            --tea-contrast: #200E00;
+            --saffron-gold: #FFC300; /* New Luxury Accent reflecting Iranian heritage */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--tea-cream);
+            color: var(--tea-contrast);
+            scroll-behavior: smooth; /* For smoother scrolling and Liquid Transition simulation */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Custom Animations & Effects --- */
+        
+        /* 1. Video Background Styling */
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            /* Ensure video is covered and dark enough for text contrast */
+            object-fit: cover;
+            filter: brightness(0.4) grayscale(0.2); /* Darken and slightly desaturate video for background use */
+        }
+        
+        /* 2. Infusion Reveal (Content fade-in on scroll) */
+        .infusion-reveal {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: opacity 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother curve */
+        }
+        .infusion-reveal.infuse-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3. Button Micro-interaction (Soft glow on hover) */
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(139, 1, 1, 0.4);
+        }
+        /* ENHANCED: Double shadow with Saffron Gold and deeper lift */
+        .cta-button:hover {
+            box-shadow: 0 0 15px 5px var(--saffron-gold), 0 0 15px 5px rgba(139, 1, 1, 0.7); /* Double shadow: gold and red */
+            transform: translateY(-4px) scale(1.02); /* More aggressive lift */
+        }
+
+        /* 4. Product Card 3D Lift and Deep Shadow with Gold Contour (Enhanced attraction) */
+        .product-card {
+            position: relative; /* Needed for pseudo-element glow */
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.5s ease-out;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1);
+            box-shadow: 0 4px 12px rgba(32, 14, 0, 0.1); /* Initial subtle shadow */
+        }
+
+        /* Gold/Ruby Contour Effect using pseudo-element */
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 0.75rem; /* Match rounded-xl */
+            border: 3px solid transparent;
+            /* Conic gradient for a rotating, luxurious effect */
+            background: conic-gradient(from 0deg at 50% 50%, var(--saffron-gold) 0%, var(--tea-red) 50%, var(--saffron-gold) 100%);
+            background-clip: padding-box;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 10;
+        }
+
+        .product-card:hover {
+            transform: perspective(1000px) rotateX(0.5deg) rotateY(-0.5deg) scale(1.03);
+            box-shadow: 0 15px 30px rgba(32, 14, 0, 0.4); /* Deeper shadow for elevation */
+        }
+        
+        .product-card:hover::before {
+            opacity: 1; /* Reveal the gold contour on hover */
+            /* You could add an animation here if needed for movement */
+        }
+
+        /* 5. Shimmer Effect for Main Headline (Enhanced with Gold) */
+        @keyframes shimmer {
+            0% { background-position: -300% 0; }
+            100% { background-position: 300% 0; }
+        }
+
+        .shimmer-text {
+            /* EDITED: Changed dark contrast color to tea-cream (white/cream) for better highlight contrast */
+            background: linear-gradient(90deg, var(--tea-cream) 0%, var(--saffron-gold) 35%, var(--tea-red) 50%, var(--saffron-gold) 65%, var(--tea-cream) 100%);
+            background-size: 300% 100%; /* Wider background for slower/longer shimmer movement */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; /* Fallback for other browsers */
+            color: var(--tea-contrast); /* Fallback color */
+            animation: shimmer 10s infinite linear;
+            filter: drop-shadow(0 0 15px rgba(255, 195, 0, 0.4)); /* Stronger gold glow */
+        }
+
+        /* Loading Screen Styling (ENHANCED) */
+        @keyframes swirl {
+            0% { transform: rotate(0deg) scale(0.8); opacity: 0.8; box-shadow: 0 0 0 5px var(--saffron-gold) }
+            50% { transform: rotate(180deg) scale(1); opacity: 1; box-shadow: 0 0 20px 8px var(--tea-red) } /* More intense glow */
+            100% { transform: rotate(360deg) scale(0.8); opacity: 0.8; box-shadow: 0 0 0 5px var(--saffron-gold) }
+        }
+        
+        #loading-screen {
+            z-index: 1000;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .loader-swirl {
+            width: 70px; /* Slightly larger */
+            height: 70px;
+            border-radius: 50%;
+            border: 4px solid var(--saffron-gold);
+            border-top-color: transparent; /* Makes it look like it's spinning */
+            animation: swirl 2s infinite ease-in-out;
+            position: relative;
+            margin-bottom: 1.5rem; /* Added margin for separation from text */
+        }
+        .loader-swirl::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--tea-red); /* Center dot for contrast */
+        }
+        
+        /* New CSS for significantly enhanced Glassmorphism (Beramadeh/Embossed look) */
+        .glass-panel-hero {
+            /* INCREASED SHADOW AND GLOW for a prominent, floating effect */
+            box-shadow: 
+                0 10px 60px rgba(0, 0, 0, 0.5), /* Very deep black shadow for lift */
+                0 0 30px rgba(139, 1, 1, 0.8), /* Stronger Red glow */
+                0 0 60px rgba(255, 195, 0, 0.6); /* Stronger Gold glow */
+            /* Added a white inner shadow for an embossed/reflective edge */
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+        }
+    </style>
+    <script>
+        // --- Tailwind Configuration with Custom Colors and Animations ---
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tea-cream': 'var(--tea-cream)',
+                        'tea-red': 'var(--tea-red)',
+                        'tea-garnet': 'var(--tea-garnet)',
+                        'tea-contrast': 'var(--tea-contrast)',
+                        'saffron-gold': 'var(--saffron-gold)', // Add gold to Tailwind config
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+
+        // --- JavaScript Logic for Loading Screen and Scroll Animations ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            const mainContent = document.getElementById('main-content');
+
+            // 1. Loading Screen (The Ritual Begins)
+            // Simulates asset loading and provides the initial sensory moment
+            setTimeout(() => {
+                loadingScreen.classList.add('opacity-0', 'pointer-events-none');
+                mainContent.classList.remove('opacity-0');
+
+                // After the loading screen fades out, set up scroll animations
+                setTimeout(setupIntersectionObserver, 1500); // Wait for fade-out transition
+            }, 2000); // Display the loading screen for 2 seconds
+
+            // 2. Infusion Reveal (Scroll Animation Trigger)
+            function setupIntersectionObserver() {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px 0px -10% 0px', // Trigger slightly before it hits the bottom
+                    threshold: 0.1
+                };
+
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // 'Infuse' the content by applying the active class
+                            entry.target.classList.add('infuse-active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all sections with the 'infusion-reveal' class
+                document.querySelectorAll('.infusion-reveal').forEach(section => {
+                    observer.observe(section);
+                });
+            }
+        });
+    </script>
+</head>
+
+<body class="antialiased overflow-x-hidden min-h-screen">
+
+    <!-- ELEGANT LOADING SCREEN (THE RITUAL BEGINS) -->
+    <div id="loading-screen" class="fixed inset-0 bg-tea-cream flex flex-col items-center justify-center transition-opacity duration-1500">
+        <!-- ENHANCED: Replaced loader-steam with the new, luxurious loader-swirl animation -->
+        <div class="loader-swirl"></div> 
+        <h1 class="text-3xl sm:text-4xl font-serif text-tea-contrast tracking-widest">Tea Club</h1>
+        <p class="text-base text-tea-garnet mt-4 font-sans uppercase tracking-widest">Loading: The Art of Infusion...</p>
+    </div>
+
+    <!-- MAIN CONTENT (Initially hidden for loading transition) -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+        <!-- FIXED NAVIGATION BAR -->
+        <nav class="sticky top-0 z-50 bg-tea-cream/80 backdrop-blur-sm shadow-sm py-4 border-b border-tea-garnet/30">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                <a href="#hero" class="text-2xl font-serif text-tea-contrast font-medium hover:text-tea-red transition-colors">Tea Club</a>
+                <div class="hidden md:flex space-x-10 text-tea-contrast uppercase text-sm tracking-widest">
+                    <a href="#collection" class="hover:text-tea-red transition-colors">Collection</a>
+                    <a href="#journey" class="hover:text-tea-red transition-colors">Our Journey</a>
+                    <a href="#guide" class="hover:text-tea-red transition-colors">Tasting Notes</a>
+                    <a href="#contact" class="hover:text-tea-red transition-colors">Shop & Contact</a>
+                </div>
+                <button class="md:hidden text-2xl text-tea-contrast hover:text-tea-red transition-colors">&#9776;</button>
+            </div>
+        </nav>
+
+        <!-- 1. LUXURIOUS WELCOME / HERO SECTION -->
+        <header id="hero" class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+            <!-- NEW: Video Background (Muted, Loop, Autoplay) -->
+            <video class="video-bg" autoplay loop muted playsinline poster="https://placehold.co/1920x1080/200E00/EDE7C7?text=Loading+Persian+Tea">
+                <source src="https://ik.imagekit.io/webk3r/Persian_Tea_Video_Generation.mp4?updatedAt=1759518566438" type="video/mp4">
+                <!-- Fallback content in case the video cannot be loaded -->
+                Your browser does support the video tag.
+            </video>
+
+            <!-- Overlay for better text readability on top of video -->
+            <div class="absolute inset-0 bg-tea-contrast/50 z-5"></div>
+            
+            <!-- START: Target element for Glassmorphism -->
+            <!-- UPDATED: bg-tea-contrast/15 for more transparency, border increased -->
+            <div class="relative z-10 text-center p-8 
+                        backdrop-blur-xl rounded-xl glass-panel-hero 
+                        border-[3px] border-saffron-gold/80 bg-tea-contrast/15">
+                <!-- EDITED: Changed text color to saffron-gold and added text-shadow for better contrast -->
+                <p class="text-xl sm:text-2xl text-saffron-gold font-serif italic mb-6 drop-shadow-lg">The Ritual. Perfected.</p> 
+                <!-- ENHANCED: Shimmer effect now includes Saffron Gold -->
+                <h1 class="relative z-20 text-5xl sm:text-7xl lg:text-8xl font-serif leading-tight mb-12 drop-shadow-lg shimmer-text">
+                    Serenity in Every Steep.
+                </h1>
+                
+                <!-- ENHANCED: Button hover effect updated in CSS for double shadow and deeper lift -->
+                <a href="#collection" class="inline-block px-12 py-4 text-lg cta-button rounded-full uppercase tracking-widest font-semibold bg-tea-red text-tea-cream border-2 border-tea-red hover:bg-tea-garnet transition-all duration-500">
+                    Explore Our Premium Collection
+                </a>
+            </div>
+            <!-- END: Target element for Glassmorphism -->
+        </header>
+
+        <!-- 2. THE COLLECTION / BLENDS SHOWCASE -->
+        <section id="collection" class="py-24 md:py-40 bg-tea-cream">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20 infusion-reveal">
+                    <h2 class="text-5xl md:text-6xl font-serif text-tea-contrast mb-4">The Aurae Collection</h2>
+                    <p class="max-w-3xl mx-auto text-xl text-tea-garnet">A curated selection of the world's finest leaves, hand-picked and masterfully blended for the ultimate sensory journey.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+                    <!-- Product Card 1: Lahijan Black Tea (Iranian Focus) -->
+                    <div class="infusion-reveal product-card text-center p-6 rounded-xl group shadow-lg">
+                        <!-- FIX: Added relative z-20 wrapper to keep content above the hover pseudo-element -->
+                        <div class="relative z-20">
+                            <div class="w-full h-48 bg-tea-contrast/10 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
+                                <!-- Micro-interaction: Gentle sway/glow -->
+                                <div class="absolute inset-0 bg-tea-red/20 opacity-0 group-hover:opacity-10 transition-opacity duration-500 animate-pulse"></div>
+                                <span class="text-6xl" role="img" aria-label="Tea Tin">&#x1FAD6;</span>
+                            </div>
+                            <h3 class="text-3xl font-serif text-tea-contrast mb-2">Lahijan First Grade</h3>
+                            <p class="text-tea-garnet mb-4">Premium Caspian Black Tea</p>
+                            <p class="text-tea-contrast/80">Rich, vibrant color with a deep, earthy aroma. The classic taste of Northern Iranian estates.</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2: Saffron Infusion (Iranian Focus) -->
+                    <div class="infusion-reveal product-card text-center p-6 rounded-xl group shadow-lg delay-200">
+                        <!-- FIX: Added relative z-20 wrapper to keep content above the hover pseudo-element -->
+                        <div class="relative z-20">
+                            <div class="w-full h-48 bg-tea-contrast/10 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-tea-red/20 opacity-0 group-hover:opacity-10 transition-opacity duration-500 animate-pulse"></div>
+                                <span class="text-6xl" role="img" aria-label="Herb Leaf">&#x1F33F;</span>
+                            </div>
+                            <h3 class="text-3xl font-serif text-tea-contrast mb-2">Saffron Elixir</h3>
+                            <p class="text-tea-garnet mb-4">Royal Infusion Blend</p>
+                            <p class="text-tea-contrast/80">Exquisite blend of Persian saffron, cardamom, and rose petals for profound warmth and luxury.</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3: Fuman Spring Tea (Iranian Focus) -->
+                    <div class="infusion-reveal product-card text-center p-6 rounded-xl group shadow-lg delay-400">
+                        <!-- FIX: Added relative z-20 wrapper to keep content above the hover pseudo-element -->
+                        <div class="relative z-20">
+                            <div class="w-full h-48 bg-tea-contrast/10 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-tea-red/20 opacity-0 group-hover:opacity-10 transition-opacity duration-500 animate-pulse"></div>
+                                <span class="text-6xl" role="img" aria-label="Tea Leaves">&#x1F343;</span>
+                            </div>
+                            <h3 class="text-3xl font-serif text-tea-contrast mb-2">Fuman Spring Harvest</h3>
+                            <p class="text-tea-garnet mb-4">High-Grown Specialty Tea</p>
+                            <p class="text-tea-contrast/80">A delicate, grassy note with a sweet finish. Harvested only during the first flush of spring.</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4: Gilani White Tea (Iranian Focus) -->
+                    <div class="infusion-reveal product-card text-center p-6 rounded-xl group shadow-lg delay-600">
+                        <!-- FIX: Added relative z-20 wrapper to keep content above the hover pseudo-element -->
+                        <div class="relative z-20">
+                            <div class="w-full h-48 bg-tea-contrast/10 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-tea-red/20 opacity-0 group-hover:opacity-10 transition-opacity duration-500 animate-pulse"></div>
+                                <span class="text-6xl" role="img" aria-label="Teacup">&#x2615;</span>
+                            </div>
+                            <h3 class="text-3xl font-serif text-tea-contrast mb-2">Gilani Morning Dew</h3>
+                            <p class="text-tea-garnet mb-4">Rare White Buds</p>
+                            <p class="text-tea-contrast/80">Only the unopened silver tips are used, offering lightness, purity, and profound calm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIQUID TRANSITION DIVIDER (Simulated fluid scroll break) -->
+        <div class="h-24 bg-tea-contrast -mb-12 rounded-t-[50px] md:rounded-t-[80px]"></div>
+
+
+        <!-- 3. THE JOURNEY / ORIGIN STORY (Iranian Focus) -->
+        <section id="journey" class="py-24 md:py-40 bg-tea-contrast text-tea-cream">
+            <!-- Reverting grid structure to 50%-50% and adjusting image height for better proportions -->
+            <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                <!-- Image Container: Takes up 1 column (50% width) -->
+                <div class="h-96 md:h-[400px] rounded-xl overflow-hidden shadow-2xl infusion-reveal" data-parallax="0.05">
+                     <!-- CORRECTED: Using the intended image URL, with scale set to 1.25 for guaranteed fill -->
+                     <!-- REMOVED: Parallax JS logic is now static CSS transform -->
+                     <img src="https://ik.imagekit.io/webk3r/Gemini_Gen.png?updatedAt=1759520266237" alt="Lush Tea Gardens of Gilan" class="w-full h-full object-cover transition-transform duration-1000 transform scale-[1.25] translate-y-[-12%]">
+                </div>
+                <!-- Text Container: Takes up 1 column (50% width) -->
+                <div class="infusion-reveal delay-500">
+                    <p class="text-xl text-tea-red italic mb-4 font-serif">From the Caspian Shores</p>
+                    <h2 class="text-5xl md:text-6xl font-serif mb-8">The Legacy of Gilan's Fields.</h2>
+                    <p class="text-lg mb-6 leading-relaxed opacity-90">
+                        Our journey begins in the lush, green slopes of the Caspian region, primarily Gilan Province—the heartland of Iranian tea culture. The unique, mild climate and mineral-rich soils near the Alborz mountains give our leaves a characteristic depth and purity unmatched globally.
+                    </p>
+                    <p class="text-lg mb-6 leading-relaxed opacity-90">
+                        We honor the centuries-old tradition of Iranian tea masters, employing time-tested methods passed down through generations to cultivate and process these exceptional, non-blended leaves. Every cup supports the legacy of these pristine Iranian estates.
+                    </p>
+                    <a href="#" class="inline-block mt-8 text-lg underline uppercase tracking-widest font-semibold hover:text-tea-red transition-colors">
+                        Explore the Estates of Lahijan
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIQUID TRANSITION DIVIDER -->
+        <div class="h-24 bg-tea-cream -mt-12 rounded-b-[50px] md:rounded-b-[80px]"></div>
+
+        <!-- 4. TASTING NOTES & PREPARATION GUIDE -->
+        <section id="guide" class="py-24 md:py-40 bg-tea-cream">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20 infusion-reveal">
+                    <h2 class="text-5xl md:text-6xl font-serif text-tea-contrast mb-4">The Precision of the Ritual</h2>
+                    <p class="max-w-3xl mx-auto text-xl text-tea-garnet">Unlocking the complex flavor profile of fine tea requires respect for the leaf. Follow our guide to achieve the perfect infusion.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <!-- Step 1: Dosage -->
+                    <div class="infusion-reveal delay-100 p-8 border border-tea-garnet/30 rounded-xl shadow-lg bg-tea-cream">
+                        <h3 class="text-4xl font-serif text-tea-red mb-4">01. Dosage</h3>
+                        <p class="text-lg text-tea-contrast font-semibold mb-2">The Golden Ratio</p>
+                        <p class="text-tea-contrast/90">Use 2-3 grams (approx. 1 teaspoon) of loose leaf tea per 8 ounces of water. This ensures proper concentration without bitterness.</p>
+                    </div>
+                    <!-- Step 2: Temperature -->
+                    <div class="infusion-reveal delay-300 p-8 border border-tea-garnet/30 rounded-xl shadow-lg bg-tea-cream">
+                        <h3 class="text-4xl font-serif text-tea-red mb-4">02. Temperature</h3>
+                        <p class="text-lg text-tea-contrast font-semibold mb-2">Heat & Harmony</p>
+                        <p class="text-tea-contrast/90">Black teas prefer a rolling boil, while delicate White and Green teas require cooler water to avoid scalding.</p>
+                    </div>
+                    <!-- Step 3: Infusion -->
+                    <div class="infusion-reveal delay-500 p-8 border border-tea-garnet/30 rounded-xl shadow-lg bg-tea-cream">
+                        <h3 class="text-4xl font-serif text-tea-red mb-4">03. Infusion</h3>
+                        <p class="text-lg text-tea-contrast font-semibold mb-2">The Steeping Grace</p>
+                        <p class="text-tea-contrast/90">Infuse for 3-5 minutes for robust flavor. Watch the color and smell the aroma—this is the true guide to perfection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. EXCLUSIVE SHOP & CONTACT / FOOTER -->
+        <footer id="contact" class="bg-tea-contrast py-24 text-tea-cream">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-3 gap-16 border-b border-tea-garnet/50 py-12 mb-12">
+                    <div class="infusion-reveal">
+                        <h3 class="text-3xl font-serif text-tea-red mb-6">Exclusive Shop</h3>
+                        <p class="mb-6 opacity-80">Access our limited-edition blends and fine tea ware, curated for the discerning palate.</p>
+                        <a href="#" class="inline-block px-8 py-3 text-sm cta-button rounded-full uppercase tracking-widest font-semibold bg-tea-red text-tea-cream border border-tea-red hover:bg-tea-garnet transition-all">
+                            Shop The Reserve
+                        </a>
+                    </div>
+                    <div class="infusion-reveal delay-200">
+                        <h3 class="text-3xl font-serif text-tea-red mb-6">Connect with Aurae</h3>
+                        <p class="mb-4 opacity-80">Inquiries and private commissions:</p>
+                        <p class="font-serif italic text-lg hover:text-tea-red transition-colors">
+                            <a href="mailto:infusion@auraetea.com">ka3r0a@gmail.com</a>
+                        </p>
+                        <p class="mt-4 opacity-80">Follow the ritual:</p>
+                        <div class="flex space-x-4 mt-2">
+                             <!-- Simple placeholders for social icons -->
+                            <a href="#" class="text-xl hover:text-tea-red transition-colors">I</a>
+                            <a href="#" class="text-xl hover:text-tea-red transition-colors">F</a>
+                            <a href="#" class="text-xl hover:text-tea-red transition-colors">T</a>
+                        </div>
+                    </div>
+                    <div class="infusion-reveal delay-400">
+                        <h3 class="text-3xl font-serif text-tea-red mb-6">Our Promise</h3>
+                        <ul class="space-y-3 opacity-80">
+                            <li>Ethically Sourced & Hand-Picked</li>
+                            <li>Small Batch Blending</li>
+                            <li>Plastic-Free Packaging</li>
+                            <li>Global Tracked Shipping</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center text-sm opacity-60">
+                    &copy; 2024 Aurae Tea Co. All rights reserved. | by ka3ra.ir
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Subtle Parallax Effect on Journey Image -->
+    <script>
+        document.addEventListener('scroll', () => {
+            // FIX: Removed complex parallax logic to prevent image from scrolling out of frame. 
+            // The image scale/position is now handled purely by CSS.
+            // Keeping the observer logic for the rest of the site (if any were added here, but it's empty now).
+            // We just need the DOMContentLoaded listener and setupIntersectionObserver for the rest of the site's animations.
+        });
+    </script>
+</body>
+</html>
